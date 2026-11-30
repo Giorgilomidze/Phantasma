@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { checkFolder, pairsIn } from './lang-check.mjs';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const REPORT = path.join(ROOT, 'tests', 'last-report.txt');
@@ -235,6 +236,8 @@ try {
     const values = [...new Set(seen.values())];
     if (values.length > 1) problems.push(`${kind}: pages use different ?v= values (${[...seen].map(([f, v]) => f + ' ' + v).join(', ')})`);
   }
+  // every Georgian page says the same as its English page (owner, 30 Nov 2026) — tests/lang-check.mjs
+  checkFolder(ROOT).forEach(p => problems.push('language: ' + p));
 } catch (e) {
   problems.push('the check itself failed: ' + e.message);
 } finally {
@@ -245,9 +248,10 @@ try {
 }
 
 const secs = Math.round((Date.now() - started) / 1000);
+const pairs = pairsIn(ROOT).length;
 const summary = problems.length
-  ? `Site check: ${problems.length} problem(s) on ${PAGES.length} pages × ${SIZES.length} sizes (${secs} s) — see tests/last-report.txt`
-  : `Site check: all fine — ${PAGES.length} pages × ${SIZES.length} sizes (${secs} s)`;
+  ? `Site check: ${problems.length} problem(s) on ${PAGES.length} pages × ${SIZES.length} sizes + ${pairs} English/Georgian pairs (${secs} s) — see tests/last-report.txt`
+  : `Site check: all fine — ${PAGES.length} pages × ${SIZES.length} sizes + ${pairs} English/Georgian pairs (${secs} s)`;
 fs.writeFileSync(REPORT, [summary, '', ...problems.map(p => '- ' + p), '', 'Measured at 1535 px:', ...lines.map(l => '  ' + l), ''].join('\n'));
 console.log(summary);
 problems.slice(0, 12).forEach(p => console.log('  - ' + p));
