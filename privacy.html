@@ -106,7 +106,7 @@
     <header class="project-hero page-grid">
       <p class="eyebrow">Legal</p>
       <h1 class="project-hero__title">Privacy policy</h1>
-      <p class="project-hero__sub">Last updated: 5 November 2026</p>
+      <p class="project-hero__sub">Last updated: 30 November 2026</p>
     </header>
 
     <section class="project-section page-grid legal" aria-label="Privacy policy">
@@ -139,26 +139,39 @@
         <li>Us. A person reviews everything before it is used.</li>
         <li>Your chat conversation: only you and the Phantasma team members who run the career service (our admins) can read it.</li>
         <li>Supabase stores account and service data. Data is held in the EU (Frankfurt region, eu-central-1).</li>
+        <li>Hetzner hosts the server that runs our job search, with its backups, in Germany.</li>
+        <!-- Google Drive line: owner, 30 Nov 2026 (D-22 a: keep Drive and name it). -->
+        <li>Google Drive keeps our working files for your job search (vacancy lists, CV and letter drafts), synced from our work computer. Google may keep them in data centres outside Georgia.</li>
         <li>Resend sends our account emails.</li>
         <li>Flitt and TBC process payments.</li>
         <li>Google provides sign-in (if you choose it; its sign-in button loads from Google when you open the login window) and, with your consent, advertising and measurement.</li>
         <li>LinkedIn provides sign-in if you choose it: you log in on LinkedIn's own page, and it shares your name, email address and profile photo with us.</li>
         <li>Google Calendar (appointment scheduling) handles call booking.</li>
-        <li>Anthropic (Claude AI) reads the text of the CV you upload, after your name and contact details are removed (see section 5).</li>
+        <li>Anthropic (Claude AI, USA) helps us with your job search. Section 5 says what it sees.</li>
       </ul>
+      <!-- LAWYER: transfers outside Georgia (Anthropic and Google in the USA): the legal ground or safeguard, Arts. 37–38 of the 2023 law. -->
       <p>We do not sell your data.</p>
       <h2 id="ai">5. Use of AI tools</h2>
-      <!-- OWNER: confirm with a lawyer: whether this wording is enough. The CV-reading paragraph was added 8 Nov 2026 with the automatic CV reading (CAR-03). -->
-      <p>We may use AI tools to help with drafting. Only anonymised text is processed by them: names and contact details are removed first. A person reviews all AI-assisted work before you see it.</p>
-      <p>One exception: the CV you upload is read automatically. Our site takes the text out of the file and first removes your name and contact details (email address, phone numbers, links, street address); Anthropic's Claude AI then sorts the rest into experience, education, skills and languages, and you see that result in your account straight away. We keep only that result, not the text.</p>
+      <!-- OWNER: confirm with a lawyer: whether this wording is enough. Rewritten 30 Nov 2026 on the owner's D-21 b ("say what really happens"): CV reading (CAR-03, 8 Nov), LinkedIn research in Claude in Chrome, CV / letter drafting in Claude sessions, feedback notes (ADM-12 / LEG-03, C2's sentence). -->
+      <p>We use Anthropic's Claude AI (USA) in our work for you. What it sees depends on the task:</p>
+      <ul>
+        <li><strong>Reading the CV you upload</strong> (automatic): our site takes the text out of the file and first removes your name and contact details (email address, phone numbers, links, street address). Claude then sorts the rest into experience, education, skills and languages, and you see the result in your account straight away. We keep only that result, not the text.</li>
+        <li><strong>Your LinkedIn profile</strong>: an AI assistant (Claude) helps us study it in our own web browser, so it sees the pages as they are, including your name.</li>
+        <li><strong>Writing your CV and cover letters</strong>: an AI assistant (Claude) helps us draft and improve them on our work computer. It sees your documents as they are, including your name and contact details.</li>
+        <li><strong>Feedback you send us</strong>: its text is also read by Claude to prepare a note for our team. Before that we remove names, email addresses, phone numbers and links, and attachments are not sent. The note is seen only by our admins and is deleted with your feedback.</li>
+      </ul>
+      <p>Apart from the CV reading, a person reviews all AI-assisted work before you see it. Before we use AI for anything else, we will update this section.</p>
       <h2>6. Your approval</h2>
       <p>We never send an application in your name unless you approve it first.</p>
       <h2>7. How long we keep it</h2>
       <!-- OWNER: confirm with a lawyer: any longer retention required for payment or tax records. -->
-      <p>We delete your CV and personal data 90 days after the service ends. We delete it earlier if you ask. You can also delete your account yourself with the Delete my account button on the account page. When you delete a chat message, its text is removed at once.</p>
+      <p>We delete your CV and personal data 90 days after the service ends, or earlier if you ask.</p>
+      <!-- Deletion paragraph: owner, 30 Nov 2026 ("name that data will be deleted upon request of account deletion"). 7 days = the promise in the account page's delete window; server backups are kept 14 days (backup.sh) + Hetzner's own backups; Google Drive's bin empties after 30 days. -->
+      <p>When you delete your account (the Delete my account button on the account page) or ask us to delete it, we delete all your data within 7 days, wherever we keep it: our database, our server, our work computer and Google Drive. Copies in backups and in Google Drive's bin are deleted for good within 30 days. When you delete a chat message, its text is removed at once.</p>
       <h2>8. Your rights</h2>
       <!-- OWNER: confirm with a lawyer: the legal response deadline to state. -->
-      <p>You may ask to see your data, correct it, or delete it. Email <a href="mailto:consult@solvephantasma.com">consult@solvephantasma.com</a>. We will answer as soon as we can. You may also complain to the Personal Data Protection Service of Georgia.</p>
+      <p>You may ask to see your data, correct it, or delete it. Email <a href="mailto:consult@solvephantasma.com">consult@solvephantasma.com</a>. We will answer as soon as we can. You may also complain to the State Audit Office of Georgia, which has supervised personal data protection since 2 March 2026 (<a href="https://sao.ge/">sao.ge</a>).</p>
+      <!-- LAWYER: the State Audit Office took over from the liquidated Personal Data Protection Service on 2 Mar 2026 (LEG-01 research, 5 Nov); link its complaints page on sao.ge if there is one. -->
       <h2>9. Law</h2>
       <p>Georgian law applies, including the Law of Georgia on Personal Data Protection (2023).</p>
       <h2>10. Changes</h2>
