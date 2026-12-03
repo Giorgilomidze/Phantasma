@@ -2392,7 +2392,37 @@
     const PENDING_KEY = 'phantasma_pending_tier';
     const buttonFor = (tier) => document.querySelector('[data-tier="' + tier + '"]');
 
+    // Pay now texts come from the pricing grid's data-pay-* attributes, in the page's
+    // own language, so the Georgian page never shows the payment function's English
+    // (owner, 3 Dec 2026). The function's error codes map to them; any other code gets
+    // the general text. The English below is only the fallback for a page without them.
+    const PAY_TEXT = {
+      payStarting: 'Starting secure payment…',
+      payError: 'We could not start the payment. Please try again in a moment.',
+      payOffline: 'We could not reach the payment service. Check your connection and try again.',
+    };
+    const PAY_CODES = {
+      payments_not_open: 'payClosed', already_active: 'payActive', no_token: 'paySignin', bad_token: 'paySignin',
+      too_many: 'payBusy', bad_tier: 'payPlan', plan_unavailable: 'payPlan',
+    };
+    const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August',
+                       'September', 'October', 'November', 'December'];
+    // already_active carries its end date only inside the English message ("… until 6 December 2026. …").
+    function payEndDate(message, T) {
+      const m = /until (\d{1,2}) ([A-Za-z]+) (\d{4})/.exec(message || '');
+      if (!m) return '';
+      let month = m[2];
+      try {
+        const names = JSON.parse(T.payMonths || '[]');
+        const i = MONTHS_EN.indexOf(m[2]);
+        if (i !== -1 && names[i]) month = names[i];
+      } catch (_e) { /* keep the English month */ }
+      return m[1] + ' ' + month + ' ' + m[3];
+    }
+
     function startFlitt(tier, btn) {
+      const grid = btn.closest('[data-pay-starting]');
+      const T = Object.assign({}, PAY_TEXT, grid ? grid.dataset : {});
       const label = btn.textContent;
       setPlanOpen(btn.closest('.pricing-card'), true);   // resumePayment() runs without a click
       let note = btn.parentNode.querySelector('.pay-status');
@@ -2403,7 +2433,7 @@
         btn.parentNode.appendChild(note);
       }
       note.hidden = true;
-      btn.textContent = 'Starting secure payment…';
+      btn.textContent = T.payStarting;
       btn.setAttribute('aria-disabled', 'true');
       btn.style.pointerEvents = 'none';
       const fail = (msg) => {
@@ -2416,18 +2446,23 @@
       };
       Auth.db().functions.invoke('flitt-create-order', { body: { tier } }).then(async ({ data, error }) => {
         if (error || !data || !data.checkout_url) {
-          let msg = 'We could not start the payment. Please try again in a moment.';
+          let msg = T.payError;
           try {
             const body = error && error.context && await error.context.json();
-            if (body && body.error && body.error.message) msg = body.error.message;
-          } catch (_e) { /* keep the plain message */ }
+            const err = (body && body.error) || {};
+            const key = PAY_CODES[err.code];
+            if (key && T[key]) {
+              msg = T[key];
+              if (key === 'payActive') msg = msg.replace('{date}', payEndDate(err.message, T) || '—');
+            }
+          } catch (_e) { /* keep the general text */ }
           fail(msg);
           return;
         }
-        if (!/^https:\/\//.test(data.checkout_url)) { fail('We could not start the payment. Please try again in a moment.'); return; }
+        if (!/^https:\/\//.test(data.checkout_url)) { fail(T.payError); return; }
         if (data.order_id) sessionStorage.setItem('phantasma_flitt_order', data.order_id);
         location.href = data.checkout_url;
-      }).catch(() => fail('We could not reach the payment service. Check your connection and try again.'));
+      }).catch(() => fail(T.payOffline));
     }
 
     function resumePayment() {

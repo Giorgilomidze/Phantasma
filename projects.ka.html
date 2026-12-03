@@ -158,8 +158,19 @@
       <h2 id="plans-h" class="project-section__h">პაკეტები</h2>
 
       <!-- Plan cards: collapsed to their header button; bootPricingCards (script.js)
-           opens each one on its own. Pay now buttons (data-tier): bootAuthModal. -->
-      <div class="pricing-grid">
+           opens each one on its own. Pay now buttons (data-tier): bootAuthModal.
+           data-pay-*: what Pay now says while it starts and when it fails, in this page's
+           language (startFlitt maps the payment function's error codes to them; 3 Dec 2026). -->
+      <div class="pricing-grid"
+           data-pay-starting="უსაფრთხო გადახდა იწყება…"
+           data-pay-error="გადახდის დაწყება ვერ მოხერხდა. გთხოვთ, ცოტა ხანში სცადოთ ხელახლა."
+           data-pay-offline="გადახდის სერვისს ვერ დავუკავშირდით. შეამოწმეთ ინტერნეტი და სცადეთ ხელახლა."
+           data-pay-closed="ბარათით გადახდა მალე ჩაირთვება. მოგვწერეთ consult@solvephantasma.com-ზე და თქვენს გეგმას ჩვენ გავააქტიურებთ."
+           data-pay-active="თქვენ უკვე გაქვთ აქტიური გეგმა, რომელიც მოქმედებს {date}-მდე. ახალი გეგმის ყიდვა მისი დასრულების შემდეგ შეგეძლებათ."
+           data-pay-signin="თქვენი სესია ამოიწურა. გთხოვთ, ხელახლა შეხვიდეთ და დააჭიროთ ღილაკს „გადახდა“."
+           data-pay-busy="გადახდის ძალიან ბევრი მცდელობაა. გთხოვთ, ერთი საათი დაელოდოთ და სცადოთ ხელახლა."
+           data-pay-plan="ამ გეგმის ყიდვა ახლა შეუძლებელია. აირჩიეთ სხვა გეგმა ან მოგვწერეთ consult@solvephantasma.com-ზე."
+           data-pay-months='["იანვარი","თებერვალი","მარტი","აპრილი","მაისი","ივნისი","ივლისი","აგვისტო","სექტემბერი","ოქტომბერი","ნოემბერი","დეკემბერი"]'>
         <article class="pricing-card">
           <h3 class="pricing-card__head">
             <button class="pricing-card__toggle" type="button" aria-expanded="false" aria-controls="plan-detective">
@@ -345,6 +356,6 @@
 
   <!-- supabase-js (UMD) — must load before script.js; see Auth in script.js -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js" defer></script>
-  <script src="./script.js?v=20261118d" defer></script>
+  <script src="./script.js?v=20261203a" defer></script>
 </body>
 </html>

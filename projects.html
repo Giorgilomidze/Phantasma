@@ -152,8 +152,19 @@
       <h2 id="plans-h" class="project-section__h">Plans</h2>
 
       <!-- Plan cards: collapsed to their header button; bootPricingCards (script.js)
-           opens each one on its own. Pay now buttons (data-tier): bootAuthModal. -->
-      <div class="pricing-grid">
+           opens each one on its own. Pay now buttons (data-tier): bootAuthModal.
+           data-pay-*: what Pay now says while it starts and when it fails, in this page's
+           language (startFlitt maps the payment function's error codes to them; 3 Dec 2026). -->
+      <div class="pricing-grid"
+           data-pay-starting="Starting secure payment…"
+           data-pay-error="We could not start the payment. Please try again in a moment."
+           data-pay-offline="We could not reach the payment service. Check your connection and try again."
+           data-pay-closed="Card payments are opening soon. Please write to consult@solvephantasma.com and we will activate your plan."
+           data-pay-active="You already have an active plan until {date}. You can buy a new one after it ends."
+           data-pay-signin="Your sign-in has expired. Please log in again and press Pay now."
+           data-pay-busy="Too many payment attempts. Please wait an hour and try again."
+           data-pay-plan="This plan cannot be bought right now. Please choose another plan or write to consult@solvephantasma.com."
+           data-pay-months='["January","February","March","April","May","June","July","August","September","October","November","December"]'>
         <article class="pricing-card">
           <h3 class="pricing-card__head">
             <button class="pricing-card__toggle" type="button" aria-expanded="false" aria-controls="plan-detective">
@@ -339,6 +350,6 @@
 
   <!-- supabase-js (UMD) — must load before script.js; see Auth in script.js -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.58.0/dist/umd/supabase.js" defer></script>
-  <script src="./script.js?v=20261118d" defer></script>
+  <script src="./script.js?v=20261203a" defer></script>
 </body>
 </html>
